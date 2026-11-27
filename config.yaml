@@ -1,0 +1,15 @@
+# Model tiers. Skills pick a tier, so you can swap models in one place.
+# Availability on Inference Providers changes: run `python main.py --check` first.
+# You can pin a provider or policy with a suffix, e.g. "openai/gpt-oss-120b:cheapest".
+models:
+  reasoning: qwen-hf-16k
+  coding: qwen-hf-16k
+
+base_url: "http://localhost:11434/v1"
+
+limits:
+  max_fix_rounds: 3     # develop -> test -> review loops
+  max_approval_rounds: 3
+  max_llm_calls: 30     # hard stop to protect your credits
+  max_tokens: 8000
+  test_timeout_sec: 90
